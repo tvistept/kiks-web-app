@@ -150,6 +150,56 @@ router.get('/get-bookings-by-date', async (req, res) => {
   }
 });
 
+router.get('/get-bookings-by-date-with-users', async (req, res) => {
+  try {
+    const { club_id, booking_date } = req.query;
+    const formatted_booking_date = getDateFromString(booking_date);
+
+    const startDate = new Date(formatted_booking_date);
+    const endDate = new Date(formatted_booking_date);
+    startDate.setHours(0, 0, 0, 0);
+    endDate.setHours(23, 59, 59, 999);
+
+    const replacements = { startDate, endDate };
+    let clubFilter = '';
+    if (club_id !== 'all') {
+      clubFilter = 'AND b.club_id = :club_id';
+      replacements.club_id = club_id;
+    }
+
+    const sql = `
+      SELECT
+        b.booking_id,
+        b.chat_id,
+        b.user_name,
+        b.booking_date,
+        b."time",
+        b.hours,
+        b."table",
+        b.club_id,
+        u.phone,
+        u.user_name AS tg_name
+      FROM bookings b
+      LEFT JOIN users u ON b.chat_id = u.chat_id
+      WHERE b.booking_date BETWEEN :startDate AND :endDate
+      ${clubFilter}
+      ORDER BY
+        ${club_id === 'all' ? 'b.club_id ASC,' : ''}
+        b."time" ASC,
+        b."table" ASC
+    `;
+
+    const result = await sequelize.query(sql, {
+      replacements,
+      type: Sequelize.QueryTypes.SELECT
+    });
+
+    res.json(result);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Удаление брони по booking_id
 router.delete('/delete-booking/:booking_id', async (req, res) => {
   try {
