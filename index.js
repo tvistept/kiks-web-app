@@ -709,9 +709,9 @@ bot.on('message', async (msg) => {
             }
 
             let tableName;
-            if (data.table == 7 && clubId === 'kiks2') {
+            if (data.table == 8 && clubId === 'kiks2') {
                 tableName = 'DARK ROOM'
-            } else if (data.table == 8 && clubId === 'kiks2') {
+            } else if (data.table == 9 && clubId === 'kiks2') {
                 tableName = 'WOOD ROOM'
             } else {
                 tableName = `стол № ${data.table}`
@@ -737,7 +737,7 @@ bot.on('message', async (msg) => {
             let infoMessage = `\nОбщая информация:\n• ${data.club}\n• ${formattedDate}\n• ${data.time}\n• ${tableName}\n• ${data.hours} ${prefix}`
 
             let infoMessageVip = ''
-            if (clubId === 'kiks2' && (data.table == 7 || data.table == 8)) {
+            if (clubId === 'kiks2' && (data.table == 8 || data.table == 9)) {
                 infoMessageVip = `Стоимость бронирования VIP комнаты 1000 день/2000 вечер.\n`
             }
 
