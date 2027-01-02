@@ -157,6 +157,36 @@ let getSheetId = (clubId) => {
   }
 }
 
+function isHoliday(date) {
+  const holidays = [
+    '02.01.2026',
+    '03.01.2026',
+    '04.01.2026',
+    '05.01.2026',
+    '06.01.2026',
+    '07.01.2026',
+    '08.01.2026',
+    '09.01.2026',
+    '10.01.2026',
+    '09.03.2026',
+    '01.05.2026',
+    '11.05.2026',
+    '12.06.2026',
+    '02.01.2027',
+    '03.01.2027',
+    '04.01.2027',
+    '05.01.2027',
+    '06.01.2027',
+    '07.01.2027',
+    '08.01.2027',
+    '09.01.2027',
+    '10.01.2027',
+  ];
+
+  const dateString = `${String(date.getDate()).padStart(2, '0')}.${String(date.getMonth() + 1).padStart(2, '0')}.${date.getFullYear()}`;
+  return holidays.includes(dateString);
+}
+
 function isWeekend(date, clubId) {
   const weekendDays = [
     '02.01.2026',
@@ -181,7 +211,6 @@ function isWeekend(date, clubId) {
     '08.01.2027',
     '09.01.2027',
     '10.01.2027',
-    
   ];
 
   const day = date.getDay();
@@ -410,6 +439,10 @@ async function bookTable(bookDate, bookTime, tableNum, hours, userName, club) {
       if (isSunday(dateFromString(bookDate))) {
         timeToColumn = { '14:00': 'C', '15:00': 'D', '16:00': 'E', '17:00': 'F', '18:00': 'G', '19:00': 'H', '20:00': 'I', '21:00': 'J', '22:00': 'K', '23:00': 'L',}
       }
+
+      if(isHoliday(dateFromString(bookDate))) {
+        timeToColumn = { '13:00': 'C', '14:00': 'D', '15:00': 'E', '16:00': 'F', '17:00': 'G', '18:00': 'H', '19:00': 'I', '20:00': 'J', '21:00': 'K', '22:00': 'L', '23:00': 'M', '00:00': 'N', '01:00': 'P',  }
+      }
     }
 
     let sheet_id = getSheetId(club);
@@ -484,6 +517,10 @@ async function deleteBooking(bookDate, bookTime, tableNum, hours, clubId) {
 
         if (isSunday(dateFromString(bookDate))) {
           timeToColumn = { '14:00': 'C', '15:00': 'D', '16:00': 'E', '17:00': 'F', '18:00': 'G', '19:00': 'H', '20:00': 'I', '21:00': 'J', '22:00': 'K', '23:00': 'L',};
+        }
+
+        if(isHoliday(dateFromString(bookDate))) {
+          timeToColumn = { '13:00': 'C', '14:00': 'D', '15:00': 'E', '16:00': 'F', '17:00': 'G', '18:00': 'H', '19:00': 'I', '20:00': 'J', '21:00': 'K', '22:00': 'L', '23:00': 'M', '00:00': 'N', '01:00': 'P',  }
         }
       }
 
